@@ -30,15 +30,17 @@ slack() {
     curr_time=$(date "+%Y-%m-%d %H:%M:%S")
     curr_path=$(pwd)
 
-    # Host/time/path rendered as a quote block (>) for readability; payload is
-    # built with jq so quotes/newlines in the message can't break the JSON.
+    # Keep the body in the main message and host/time/path in an attachment.
+    # Build with jq so quotes/newlines in the message can't break the JSON.
     payload=$(jq -n --arg msg "$message" --arg host "$host_name" \
                     --arg time "$curr_time" --arg path "$curr_path" '
     {
+        text: $msg,
         attachments: [
             {
                 color: "#FF69B4",
-                text: ("*" + $msg + "*\n>*Server:* " + $host + "\n>*Time:* " + $time + "\n>*Path:* " + $path)
+                mrkdwn_in: ["text"],
+                text: ("*Server:* " + $host + "\n*Time:* " + $time + "\n*Path:* " + $path)
             }
         ]
     }')
