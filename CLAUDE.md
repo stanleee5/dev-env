@@ -18,7 +18,7 @@ bash build.sh <base_image>
 
 Verify a running image/host has all tools installed and working:
 ```bash
-bash scripts/test.sh
+bash scripts/verify.sh
 ```
 
 Run a single install script standalone (each is idempotent and works on host or in container):
@@ -30,7 +30,7 @@ bash scripts/install_tmux.sh
 bash scripts/install_claude.sh
 ```
 
-There is no lint step or test framework beyond `scripts/test.sh`.
+There is no lint step or automated test framework. `scripts/verify.sh` checks the installed environment and prints command output on failure.
 
 ## Architecture
 
@@ -92,4 +92,4 @@ The statusline parses the JSON that Claude Code pipes on stdin and renders a 2-l
 - New install scripts must `source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/utils.sh"` as their first real line, and follow the `main()` / `main "$@"` pattern used by all existing scripts.
 - Use `$CONFIG_DIR` (exported by utils.sh, resolves to `<repo>/config`) rather than hard-coded paths when referencing configs from scripts.
 - Keep `config/apt-packages.txt` and `config/requirements.txt` as the single sources of truth for system + Python packages; don't inline package lists into the Dockerfile or scripts.
-- `.dockerignore` excludes `.git`, `*.md`, `build.sh`, `internal/`, and `scripts/test.sh` from the build context — don't rely on any of those being present inside the image.
+- `.dockerignore` excludes `.git`, `*.md`, `build.sh`, `internal/`, and `scripts/verify.sh` from the build context — don't rely on any of those being present inside the image.

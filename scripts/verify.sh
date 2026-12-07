@@ -15,11 +15,15 @@ FAIL=0
 check() {
     local description="$1"
     local command="$2"
-    if eval "$command" >/dev/null 2>&1; then
+    local result
+    if result=$(eval "$command" 2>&1); then
         log_success "$description"
         PASS=$((PASS + 1))
     else
         log_error "$description"
+        if [[ -n "$result" ]]; then
+            log_error "$result"
+        fi
         FAIL=$((FAIL + 1))
     fi
 }
@@ -33,6 +37,9 @@ check_output() {
         PASS=$((PASS + 1))
     else
         log_error "$description: FAILED"
+        if [[ -n "$result" ]]; then
+            log_error "$result"
+        fi
         FAIL=$((FAIL + 1))
     fi
 }
@@ -74,7 +81,7 @@ main() {
     # tmux-powerkit refusing to start makes `run tpm` exit non-zero, which aborts
     # TPM before it sources anything, and tmux quietly falls back to its built-in
     # status bar. The existence check above passes right through that.
-    check        "tmux-powerkit loads" "bash \"\$(get_base_dir)/.config/tmux/plugins/tmux-powerkit/tmux-powerkit.tmux\" >/dev/null 2>&1"
+    check        "tmux-powerkit loads" "bash \"\$(get_base_dir)/.config/tmux/plugins/tmux-powerkit/tmux-powerkit.tmux\""
 
     # Python
     check_output "Python3"    "python3 --version"

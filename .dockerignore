@@ -9,8 +9,8 @@ build.sh
 # Internal build wrappers
 internal
 
-# Test files
-scripts/test.sh
+# Setup verification
+scripts/verify.sh
 
 # Documentation
 *.md

@@ -51,7 +51,7 @@ bash scripts/install_claude.sh
 ## 검증
 
 ```bash
-bash scripts/test.sh
+bash scripts/verify.sh
 ```
 
 모든 도구가 설치되어 정상 동작하는지 확인합니다 (컨테이너/호스트 공통).
@@ -70,7 +70,7 @@ config/
 scripts/
   utils.sh                # 공용 헬퍼: 환경 감지, 권한 실행, 로깅
   install_*.sh            # 도구당 스크립트 하나, 호스트 + docker 듀얼 모드
-  test.sh
+  verify.sh
 ```
 
 ## 설계 노트

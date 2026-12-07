@@ -51,7 +51,7 @@ On a host, dotfiles go to `$HOME` instead of `/workspace`.
 ## Verify
 
 ```bash
-bash scripts/test.sh
+bash scripts/verify.sh
 ```
 
 Checks that every tool is installed and functional (inside a container or on a host).
@@ -70,7 +70,7 @@ config/
 scripts/
   utils.sh                # shared helpers: env detection, privileged exec, logging
   install_*.sh            # one tool per script, host + docker dual-mode
-  test.sh
+  verify.sh
 ```
 
 ## Design notes
