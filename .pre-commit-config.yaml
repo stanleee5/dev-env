@@ -1,0 +1,24 @@
+repos:
+  - repo: local
+    hooks:
+      - id: bash-syntax
+        name: Bash syntax
+        entry: bash -c 'for file do bash -n "$file" || exit 1; done' --
+        language: system
+        files: '\.sh$'
+      - id: shellcheck
+        name: ShellCheck installers and tests
+        entry: shellcheck -S warning -x -P scripts
+        language: system
+        files: '^(build|install|scripts/.*|tests/.*)\.sh$'
+      - id: installer-tests
+        name: Offline installer smoke tests
+        entry: bash tests/installers.sh
+        language: system
+        files: '^(install\.sh|scripts/|tests/installers\.sh|config/(requirements\.txt|agy/|claude/|codex/))'
+        pass_filenames: false
+      - id: credentials
+        name: Block local credentials
+        entry: bash -c 'echo "Remove credential files from the commit" >&2; exit 1'
+        language: system
+        files: '(^|/)(\.slack\.env|\.env|\.codex/auth\.json)$'
