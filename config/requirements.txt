@@ -1,0 +1,2 @@
+# Linux monitoring CLIs only. One uv tool per line, never pip install -r.
+nvitop
